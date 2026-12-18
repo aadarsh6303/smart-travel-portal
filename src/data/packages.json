@@ -1,0 +1,4 @@
+[
+    {"id":"p1", "name":"Manali Explore", "destinationId":"1", "durationDays":5 , "price":18999} ,
+    {"id":"p2", "name":"Goa Break", "destinationId":"2", "durationDays":4, "price":15999} 
+]

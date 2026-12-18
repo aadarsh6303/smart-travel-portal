@@ -1,0 +1,8 @@
+import { useMemo, useState } from 'react';
+ import data from '../data/packages'; 
+ import PackageCard from '../components/PackageCard';
+export default function Packages() {
+    const [price, setPrice] = useState('all'), [days, setDays] = useState('all'), [sort, setSort] = useState('none');
+    const shown = useMemo(() => { let a = data.filter(p => (price === 'all' || p.price <= Number(price)) && (days === 'all' || p.days <= Number(days))); if (sort === 'asc') a = [...a].sort((x, y) => x.price - y.price); if (sort === 'desc') a = [...a].sort((x, y) => y.price - x.price); return a }, [price, days, sort]);
+    return <main><h1>Tour Packages</h1><select value={price} onChange={e => setPrice(e.target.value)}><option value='all'>Any price</option><option value='10000'>Up to ■10,000</option><option value='16000'>Up to ■16,000</option><option value='20000'>Up to ■20,000</option></select><select value={days} onChange={e => setDays(e.target.value)}><option value='all'>Any duration</option><option value='3'>Up to 3 days</option><option value='4'>Up to 4 days</option><option value='5'>Up to 5 days</option></select><select value={sort} onChange={e => setSort(e.target.value)}><option value='none'>Default</option><option value='asc'>Price low to high</option><option value='desc'>Price high to low</option></select><p>{shown.length} packages</p>{shown.length ? shown.map(p => <PackageCard key={p.id} item={p} />) : <p>No packages match filters.</p>}</main>
+}
